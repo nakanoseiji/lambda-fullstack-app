@@ -13,6 +13,7 @@
     "vite-plugin-singlefile": "^2.3.0"
   },
   "dependencies": {
+    "@picocss/pico": "^2.1.1",
     "@preact/signals": "^2.6.2",
     "preact": "^10.25.0"
   }

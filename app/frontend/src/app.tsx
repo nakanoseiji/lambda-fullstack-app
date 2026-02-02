@@ -19,13 +19,18 @@ fetchCount()
 
 export function App() {
   return (
-    <div>
-      <h1>Lambda Fullstack App</h1>
-      <p>Running on Lambda via Hono (Reserved Concurrency: 1)</p>
-      <div>
-        <p>Instance Counter: {count.value ?? 'loading...'}</p>
+    <main class="container">
+      <hgroup>
+        <h1>Lambda Fullstack App</h1>
+        <p>Running on Lambda via Hono (Reserved Concurrency: 1)</p>
+      </hgroup>
+      <article>
+        <header>Instance Counter</header>
+        <p>
+          <strong>{count.value ?? 'loading...'}</strong>
+        </p>
         <button onClick={increment}>Increment</button>
-      </div>
-    </div>
+      </article>
+    </main>
   )
 }
