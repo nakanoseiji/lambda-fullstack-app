@@ -24,6 +24,9 @@ importers:
 
   frontend:
     dependencies:
+      '@preact/signals':
+        specifier: ^2.6.2
+        version: 2.6.2(preact@10.28.3)
       preact:
         specifier: ^10.25.0
         version: 10.28.3
@@ -448,6 +451,14 @@ packages:
     peerDependencies:
       '@babel/core': 7.x
       vite: 2.x || 3.x || 4.x || 5.x || 6.x || 7.x
+
+  '@preact/signals-core@1.12.2':
+    resolution: {integrity: sha512-5Yf8h1Ke3SMHr15xl630KtwPTW4sYDFkkxS0vQ8UiQLWwZQnrF9IKaVG1mN5VcJz52EcWs2acsc/Npjha/7ysA==}
+
+  '@preact/signals@2.6.2':
+    resolution: {integrity: sha512-80PMfNS3d8t/J3cRNEJP14zRioWnavgqzX/+tsNGiCX6rpD26+eLkUQpa1sIeOERZMink+dAi34y0MJhg11LKQ==}
+    peerDependencies:
+      preact: '>= 10.25.0 || >=11.0.0-0'
 
   '@prefresh/babel-plugin@0.5.2':
     resolution: {integrity: sha512-AOl4HG6dAxWkJ5ndPHBgBa49oo/9bOiJuRDKHLSTyH+Fd9x00shTXpdiTj1W41l6oQIwUOAgJeHMn4QwIDpHkA==}
@@ -1239,6 +1250,13 @@ snapshots:
       - preact
       - rollup
       - supports-color
+
+  '@preact/signals-core@1.12.2': {}
+
+  '@preact/signals@2.6.2(preact@10.28.3)':
+    dependencies:
+      '@preact/signals-core': 1.12.2
+      preact: 10.28.3
 
   '@prefresh/babel-plugin@0.5.2': {}
 

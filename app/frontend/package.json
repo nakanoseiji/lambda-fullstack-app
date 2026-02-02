@@ -12,6 +12,7 @@
     "vite": "^6.0.0"
   },
   "dependencies": {
+    "@preact/signals": "^2.6.2",
     "preact": "^10.25.0"
   }
 }
