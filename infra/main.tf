@@ -60,6 +60,7 @@ resource "aws_lambda_function" "this" {
   function_name = var.function_name
   role          = aws_iam_role.lambda.arn
   handler       = "index.handler"
+  # NOTE: handler value is ignored for .mjs files (ESM auto-detects named exports)
   runtime       = "nodejs20.x"
   memory_size   = var.memory_size
   timeout       = var.timeout

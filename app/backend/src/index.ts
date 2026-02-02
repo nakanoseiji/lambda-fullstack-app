@@ -1,0 +1,40 @@
+import { Hono } from 'hono'
+import { handle } from 'hono/aws-lambda'
+import { serveStatic } from 'hono/serve-static'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+const app = new Hono()
+
+const publicDir = join(import.meta.dirname, 'public')
+
+const staticMiddleware = serveStatic({
+  root: '',
+  getContent(path) {
+    try {
+      return readFileSync(join(publicDir, path)) as never
+    } catch {
+      return null
+    }
+  },
+})
+
+// API routes
+app.get('/api/health', (c) => {
+  return c.json({ status: 'ok' })
+})
+
+// Static files
+app.use('/assets/*', staticMiddleware)
+
+// SPA fallback
+app.get('*', (c) => {
+  try {
+    const html = readFileSync(join(publicDir, 'index.html'), 'utf-8')
+    return c.html(html)
+  } catch {
+    return c.text('Not deployed yet', 503)
+  }
+})
+
+export const handler = handle(app)

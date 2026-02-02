@@ -1,0 +1,14 @@
+{
+  "name": "backend",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "esbuild --bundle --outfile=./dist/index.mjs --format=esm --platform=node --target=node20 ./src/index.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.4"
+  },
+  "dependencies": {
+    "hono": "^4.11.7"
+  }
+}
