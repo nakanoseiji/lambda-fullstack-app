@@ -1,10 +1,8 @@
-import { Hono } from 'hono'
 import { handle } from 'hono/aws-lambda'
 import { serveStatic } from 'hono/serve-static'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-
-const app = new Hono()
+import { app } from './app'
 
 const publicDir = join(import.meta.dirname, 'public')
 
@@ -17,23 +15,6 @@ const staticMiddleware = serveStatic({
       return null
     }
   },
-})
-
-// Instance-scoped counter (persists while Lambda instance is alive)
-let counter = 0
-
-// API routes
-app.get('/api/health', (c) => {
-  return c.json({ status: 'ok' })
-})
-
-app.post('/api/counter', (c) => {
-  counter++
-  return c.json({ count: counter })
-})
-
-app.get('/api/counter', (c) => {
-  return c.json({ count: counter })
 })
 
 // Static files

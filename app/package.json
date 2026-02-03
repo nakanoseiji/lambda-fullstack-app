@@ -2,6 +2,9 @@
   "name": "lambda-fullstack-app",
   "private": true,
   "scripts": {
+    "dev:frontend": "pnpm --filter frontend dev",
+    "dev:backend": "pnpm --filter backend dev",
+    "dev": "run-p --print-label dev:*",
     "build:frontend": "pnpm --filter frontend build",
     "build:backend": "pnpm --filter backend build",
     "build": "run-s build:frontend build:backend",
